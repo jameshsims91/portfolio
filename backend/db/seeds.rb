@@ -47,7 +47,7 @@ projects = [
       "Vitest"
     ],
     github_url: "https://github.com/jameshsims91/shopping-cart",
-    live_url: "https://jameshsims.me/shopping-cart/",
+    live_url: "https://shop.jameshsims.tech/",
     image_url: "/projects/shopping-cart.webp",
     featured: true,
     position: 3
