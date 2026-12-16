@@ -37,14 +37,20 @@ projects = [
     position: 2
   },
   {
-    title: "React Shopping Cart",
-    description: "A responsive shopping cart application featuring product listings, reusable React components, quantity controls, cart totals, and automated testing using Vitest and React Testing Library.",
+    title: "STACK / SUPPLY — Full-Stack E-Commerce Platform",
+    description: "A full-stack e-commerce platform featuring a responsive product catalog, persistent shopping cart, secure Stripe Sandbox checkout, verified order processing, and recurring membership billing. Includes signed webhook processing, a customer billing portal, PostgreSQL persistence, and 1,306 passing automated tests.",
     technologies: [
       "React",
       "JavaScript",
-      "CSS",
-      "React Router",
-      "Vitest"
+      "Ruby",
+      "Ruby on Rails",
+      "PostgreSQL",
+      "Stripe",
+      "REST API",
+      "Vitest",
+      "Minitest",
+      "CI/CD",
+      "Render"
     ],
     github_url: "https://github.com/jameshsims91/shopping-cart",
     live_url: "https://shop.jameshsims.tech/",
@@ -71,9 +77,11 @@ projects = [
 ]
 
 projects.each do |attributes|
-  project = Project.find_or_initialize_by(
-    title: attributes[:title]
-  )
+  project = if attributes[:github_url] == "https://github.com/jameshsims91/shopping-cart"
+    Project.find_or_initialize_by(github_url: attributes[:github_url])
+  else
+    Project.find_or_initialize_by(title: attributes[:title])
+  end
 
   project.assign_attributes(attributes)
   project.save!
